@@ -32,6 +32,8 @@ import db from './assets/db.png';
 import fullstack from './assets/fullstack.png';
 import lpu from './assets/lpu.png';
 import neptl from './assets/neptl.png';
+import chatbot from './assets/chatbot.png';
+import Gem from './assets/Gem.png';
 
 import Typewriter from "typewriter-effect";
 // --- Animation Components ---
@@ -92,6 +94,42 @@ const FloatingElements = () => {
           className="absolute w-64 h-64 rounded-full bg-accent-purple/5 blur-[100px]"
         />
       ))}
+    </div>
+  );
+};
+
+const Stars = () => {
+  return (
+    <div className="fixed inset-0 overflow-hidden pointer-events-none z-0">
+      {[...Array(500)].map((_, i) => {
+        const size = Math.random() * 2;
+        const duration = 3 + Math.random() * 4;
+        const delay = Math.random() * 2;
+        const left = Math.random() * 100;
+        const top = Math.random() * 100;
+        
+        return (
+          <motion.div
+            key={i}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: [0.3, 1, 0.3] }}
+            transition={{
+              duration,
+              delay,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+            className="absolute rounded-full bg-white"
+            style={{
+              width: size,
+              height: size,
+              left: `${left}%`,
+              top: `${top}%`,
+              boxShadow: `0 0 ${size * 3}px rgba(255,255,255,0.8)`,
+            }}
+          />
+        );
+      })}
     </div>
   );
 };
@@ -456,6 +494,7 @@ const Navbar = () => {
     { name: 'SKILLS', href: '#skills' },
     { name: 'ACHIEVEMENTS', href: '#achievements' },
     { name: 'JOURNEY', href: '#experience' },
+    { name: 'CERTIFICATIONS', href: '#certifications' },
     { name: 'CONTACT', href: '#contact' }
   ];
 
@@ -794,7 +833,7 @@ const Projects = () => {
       impact:
         "Reduced repetitive support tasks by 60–70% through instant automated replies, improving response time and scalability.",
       link: "https://github.com/AbhinavKumar2155/Order-Tracking-Chatbot",
-      img: data,
+      img: chatbot,
     },
     {
       title: "REALTIME PROCESS SCHEDULER VISUALIZER",
@@ -807,7 +846,7 @@ const Projects = () => {
       impact:
         "Enhanced OS learning by enabling real-time visualization, reducing manual analysis effort by 60–70% and improving conceptual clarity.",
       link: "https://github.com/AbhinavKumar2155/Realtime-Process-Scheduler-Visualizer-",
-      img: db,
+      img: Gem,
     },
   ];
 
@@ -1025,7 +1064,7 @@ const Achievements = () => {
 
       // ✅ Try YOUR backend first
       try {
-        const res = await fetch("http://localhost:5000/leetcode/AbhinavSingh28");
+        const res = await fetch("https://leetcode.com/u/AmitSingh9693/");
         if (res.ok) {
           data = await res.json();
         }
@@ -1035,7 +1074,7 @@ const Achievements = () => {
 
       // ✅ Fallback to public API if backend fails
       if (!data) {
-        const res2 = await fetch("https://leetcode-api-faisalshohag.vercel.app/AbhinavSingh28");
+        const res2 = await fetch("https://leetcode-api-faisalshohag.vercel.app/AmitSingh9693");
         if (!res2.ok) throw new Error("All sources failed");
         const apiData = await res2.json();
         const streak = calculateStreak(apiData.submissionCalendar);
@@ -1048,7 +1087,7 @@ const Achievements = () => {
 
       // 🔥 Add custom boost to streak
       if (data && data.streak !== "N/A") {
-        data.streak = parseInt(data.streak as any);
+        data.streak = parseInt(data.streak as any) +70;
       }
       setStats(data);
     } catch (err) {
@@ -1508,15 +1547,6 @@ const CertificationSlider = ({ items }: { items: any[] }) => {
                   />
                 </div>
               )}
-                    {/* Modal Popup for Certificate Image */}
-                    {modalImg && (
-                      <div className="fixed inset-0 z-100 bg-black/70 flex items-center justify-center" onClick={() => setModalImg(null)}>
-                        <div className="relative" onClick={e => e.stopPropagation()}>
-                          <img src={modalImg} alt="Certificate" className="max-w-[90vw] max-h-[80vh] rounded-3xl shadow-2xl border-4 border-accent-purple bg-white" style={{background: '#fff'}} />
-                          <button className="absolute top-2 right-2 bg-accent-purple text-white rounded-full w-8 h-8 flex items-center justify-center text-xl font-bold shadow-lg" onClick={() => setModalImg(null)}>&times;</button>
-                        </div>
-                      </div>
-                    )}
               
               <div className="px-5 py-2 rounded-full bg-accent-purple/10 border border-accent-purple/20 text-[10px] font-black tracking-[0.2em] text-accent-purple whitespace-nowrap w-fit mb-6 uppercase">
                 {item.year}
@@ -1538,14 +1568,15 @@ const CertificationSlider = ({ items }: { items: any[] }) => {
                   <Award className="w-4 h-4 text-accent-purple" />
                   Verified
                 </div>
-                <motion.button 
+                {/* <motion.button 
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
+                  onClick={() => setModalImg(item.img)}
                   className="text-[10px] font-black text-accent-purple uppercase tracking-widest hover:text-white transition-colors flex items-center gap-2 group/btn"
                 >
                   VIEW CERTIFICATE
                   <ArrowRight className="w-3 h-3 group-hover/btn:translate-x-1 transition-transform" />
-                </motion.button>
+                </motion.button> */}
               </div>
             </div>
           </motion.div>
@@ -1559,7 +1590,42 @@ const CertificationSlider = ({ items }: { items: any[] }) => {
           style={{ width: `${scrollProgress}%` }}
         />
       </div>
+
+      {/* Modal Popup for Certificate Image - Moved outside loop */}
+      <AnimatePresence>
+        {modalImg && (
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4"
+            onClick={() => setModalImg(null)}
+          >
+            <motion.div 
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              className="relative" 
+              onClick={e => e.stopPropagation()}
+            >
+              <img 
+                src={modalImg} 
+                alt="Certificate" 
+                className="max-w-[90vw] max-h-[80vh] rounded-3xl shadow-2xl border-4 border-accent-purple bg-white" 
+                style={{background: '#fff'}} 
+              />
+              <button 
+                className="absolute top-2 right-2 bg-accent-purple text-white rounded-full w-8 h-8 flex items-center justify-center text-xl font-bold shadow-lg hover:bg-accent-purple/80 transition-colors" 
+                onClick={() => setModalImg(null)}
+              >
+                &times;
+              </button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
+    
   );
 };
 
@@ -1616,6 +1682,35 @@ const Experience = () => {
       desc: 'Comprehensive certification in Cloud Computing fundamentals, architecture, and advanced concepts.',
       img: neptl
     },
+    { 
+       year: 'FEBRUARY 2026',
+       title: 'DATABRICKS GENERATIVE AI FUNDAMENTALS',
+       subtitle: 'Databricks Academy | Accredited Certification',
+       desc: 'Certified in Generative AI and LLM fundamentals.',
+       img: db
+    },
+    { 
+       year: 'JULY 2025',
+       title: 'DATA SCIENCE CERTIFICATE OF MERIT',
+       subtitle: 'Lovely Professional University | CPE',
+       desc: 'Hands-on training in data science concepts.',
+       img: lpu
+    },
+    { 
+      year: 'SEPTEMBER 2025',
+      title: 'FOUNDATIONS: DATA, DATA, EVERYWHERE',
+      subtitle: 'Google | Coursera',
+      desc: 'Intro to data science and data analytics basics.',
+      img: data
+    },
+    { 
+      year: 'OCTOBER 2023',
+      title: 'GETTING STARTED WITH BUSINESS ANALYSIS',
+      subtitle: 'Simplilearn SkillUp | Certificate',
+      desc: 'Basics of business analysis and concepts.',
+      img: BI
+    },
+
   ];
 
   return (
@@ -1640,7 +1735,7 @@ const Experience = () => {
         </div>
 
         {/* Certifications Section */}
-        <div className="relative">
+        <div className="relative" id="certifications">
           <FloatingElements />
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
@@ -1919,6 +2014,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-black text-white selection:bg-accent-cyan/30 overflow-x-hidden">
+      <Stars />
       <CursorGlow />
 
       <AnimatePresence>
