@@ -32,8 +32,10 @@ import db from './assets/db.png';
 import fullstack from './assets/fullstack.png';
 import lpu from './assets/lpu.png';
 import neptl from './assets/neptl.png';
-import chatbot from './assets/chatbot.png';
-import Gem from './assets/Gem.png';
+import gameguru from './assets/gameguru.jpeg';
+import currencyconverter from './assets/currencyconverter.jpeg';
+import dry from './assets/dry.png';
+
 
 import Typewriter from "typewriter-effect";
 // --- Animation Components ---
@@ -101,7 +103,7 @@ const FloatingElements = () => {
 const Stars = () => {
   return (
     <div className="fixed inset-0 overflow-hidden pointer-events-none z-0">
-      {[...Array(500)].map((_, i) => {
+      {[...Array(100)].map((_, i) => {
         const size = Math.random() * 2;
         const duration = 3 + Math.random() * 4;
         const delay = Math.random() * 2;
@@ -823,109 +825,158 @@ const About = () => {
 const Projects = () => {
   const projects = [
     {
-      title: "ORDER TRACKING CHATBOT",
-      subtitle: "Automated customer support system",
+      title: "GAME RECOMMENDATION SYSTEM",
+      subtitle: "Personalized suggestions using ML logic",
       problem:
-        "Manual order tracking consumes significant support resources and reduces response efficiency.",
+        "Users struggle to discover relevant games based on their preferences.",
       solution:
-        "Built an automated Order Tracking Bot using HTML, CSS, JavaScript, and PHP with XAMPP database. Implemented asynchronous requests for real-time responses.",
-      tech: "HTML • CSS • JavaScript • PHP • XAMPP Database",
+        "Developed a recommendation engine using collaborative filtering and content-based algorithms.",
+      tech: "JavaScript • Algorithms • Data Filtering",
       impact:
-        "Reduced repetitive support tasks by 60–70% through instant automated replies, improving response time and scalability.",
-      link: "https://github.com/AbhinavKumar2155/Order-Tracking-Chatbot",
-      img: chatbot,
+        "Delivers personalized recommendations, improving user engagement.",
+      link: "https://github.com/Amitsingh9693/Game-Recommendation-Bot",
+      live: "https://amitsingh9693.github.io/Game-Recommendation-Bot/",
+      img: gameguru,
     },
     {
-      title: "REALTIME PROCESS SCHEDULER VISUALIZER",
-      subtitle: "CPU scheduling algorithm visualization",
+      title: "CURRENCY CHATBOT",
+      subtitle: "Real-time financial interaction",
       problem:
-        "Understanding OS scheduling algorithms requires complex manual analysis and visualization.",
+        "Currency conversion tools lack intuitive and interactive user experience.",
       solution:
-        "Developed a real-time visualizer using HTML, CSS, and JavaScript with dynamic Gantt charts and interactive process controls.",
-      tech: "HTML • CSS • JavaScript • Gantt Charts",
+        "Created a chat-based interface integrated with live exchange rate APIs for instant conversion.",
+      tech: "HTML • CSS • JS • REST APIs",
       impact:
-        "Enhanced OS learning by enabling real-time visualization, reducing manual analysis effort by 60–70% and improving conceptual clarity.",
-      link: "https://github.com/AbhinavKumar2155/Realtime-Process-Scheduler-Visualizer-",
-      img: Gem,
+        "Fast, accurate, and user-friendly financial interactions.",
+      link: "https://github.com/Amitsingh9693/Live-Currency-Converter",
+      live: "https://profound-bunny-a5448e.netlify.app/",
+      img: currencyconverter,
+    },
+    {
+      title: "WEATHER ALERT SCHEDULER",
+      subtitle: "Automated weather notifications and scheduling",
+      problem:
+        "People need timely weather alerts but struggle to stay updated with changing conditions.",
+      solution:
+        "Built a scheduling system that sends automated weather alerts based on user preferences and location.",
+      tech: "JavaScript • APIs • Automation • Scheduling",
+      impact:
+        "Helps users stay prepared for weather changes with timely, personalized notifications.",
+      link: "https://share.google/9KhtB68CzZOKeVWmf",
+      live: "https://share.google/9KhtB68CzZOKeVWmf",
+      img: dry,
     },
   ];
 
   return (
-    <section className="relative min-h-screen w-full flex flex-col items-center justify-center overflow-hidden bg-primary text-white selection:bg-accent-purple/30" id="projects">
-      {/* Background Effects */}
-      <div className="absolute inset-0 grid-pattern opacity-20 pointer-events-none" />
-      <div className="absolute inset-0 noise-bg" />
-      <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-[600px] h-[600px] bg-accent-purple/10 rounded-full blur-[120px] animate-pulse-glow pointer-events-none" />
+    <section className="relative min-h-screen w-full flex flex-col items-center justify-center overflow-hidden text-white selection:bg-accent-purple/30" id="projects">
+      
+      {/* Background Effects: Removed */}
 
-      {/* SECTION HEADER */}
-      <div className="container mx-auto px-6 md:px-12 flex flex-col items-center text-center py-24 z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1 }}
-        >
-          <div className="px-4 py-1.5 rounded-full border border-accent-purple/30 bg-accent-purple/5 text-[10px] font-black tracking-[0.3em] text-accent-purple mb-4 uppercase shadow-[0_0_15px_rgba(124,58,237,0.2)] cursor-default">SELECTED WORK</div>
-          <h2 className="text-4xl md:text-7xl font-black">
-            PROJECTS THAT <br />
-            <span className="text-accent-purple">CREATE IMPACT</span>
-          </h2>
-        </motion.div>
-      </div>
-
-      {/* PROJECTS */}
-      <div className="container mx-auto px-6 md:px-12 grid gap-24 z-10">
-        {projects.map((p, i) => (
-          <div
-            key={i}
-            className="grid lg:grid-cols-2 items-center gap-12 glass rounded-3xl p-8 md:p-12 backdrop-blur-xl border border-white/10"
-          >
-            {/* LEFT — TEXT */}
-            <motion.div
-              initial={{ opacity: 0, x: -80 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 1 }}
-              className="space-y-6"
-            >
-              <h3 className="text-3xl md:text-5xl font-black">
-                {p.title}
-              </h3>
-              <p className="text-accent-purple font-semibold">
-                {p.subtitle}
-              </p>
-              <div className="space-y-4 text-zinc-400 leading-relaxed">
-                <p><span className="text-white font-semibold">Problem:</span> {p.problem}</p>
-                <p><span className="text-white font-semibold">Solution:</span> {p.solution}</p>
-                <p><span className="text-white font-semibold">Tech:</span> {p.tech}</p>
-                <p><span className="text-white font-semibold">Impact:</span> {p.impact}</p>
+      {/* PROJECTS CONTENT */}
+      <div className="container mx-auto px-6 md:px-12 z-10">
+        <div className="rounded-[60px] p-12 md:p-20 border border-white/5 bg-white/5 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)]">
+          
+          {/* HEADER */}
+          <div className="flex flex-col items-center text-center pb-24">
+            <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 1 }}>
+              <div className="px-4 py-1.5 rounded-full border border-accent-purple/30 bg-accent-purple/5 text-[10px] font-black tracking-[0.3em] text-accent-purple mb-4 uppercase shadow-[0_0_15px_rgba(124,58,237,0.2)]">
+                SELECTED WORK
               </div>
-              <a
-                href={p.link}
-                target="_blank"
-                className="inline-flex items-center gap-2 text-sm font-bold tracking-widest text-accent-purple hover:gap-4 transition-all"
-              >
-                VIEW PROJECT →
-              </a>
-            </motion.div>
-            {/* RIGHT — IMAGE */}
-            <motion.div
-              initial={{ opacity: 0, x: 80 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 1 }}
-              className="relative"
-            >
-              <div className="overflow-hidden rounded-3xl border border-white/10">
-                <img
-                  src={p.img}
-                  alt={p.title}
-                  className="w-full h-full object-cover hover:scale-105 transition duration-700"
-                />
-              </div>
+              <h2 className="text-4xl md:text-7xl font-black">
+                PROJECTS THAT <br />
+                <span className="text-accent-purple">CREATE IMPACT</span>
+              </h2>
             </motion.div>
           </div>
-        ))}
+
+          {/* PROJECTS LIST */}
+          <div className="grid gap-24">
+            {projects.map((p, i) => {
+              return (
+                <div
+                  key={i}
+                  onClick={() => p.live && window.open(p.live, "_blank", "noopener,noreferrer")}
+                  className={`grid lg:grid-cols-2 items-center gap-12 rounded-3xl p-8 md:p-12 border border-white/10 relative transition bg-black/40 backdrop-blur-xl ${p.live ? "cursor-pointer hover:scale-[1.01]" : ""}`}
+                >
+              
+              {/* LIVE BADGE */}
+              {p.live && (
+                <div className="absolute top-4 left-4 px-3 py-1 text-xs font-bold tracking-widest bg-green-500/20 text-green-400 border border-green-400/30 rounded-full">
+                  LIVE
+                </div>
+              )}
+
+              {/* LEFT TEXT */}
+              <motion.div
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                transition={{ duration: 1 }}
+                className="space-y-6"
+              >
+                <h3 className="text-3xl md:text-5xl font-black">
+                  {p.title}
+                </h3>
+                <p className="text-accent-purple font-semibold">
+                  {p.subtitle}
+                </p>
+
+                <div className="space-y-4 text-zinc-400 leading-relaxed">
+                  <p><span className="text-white font-semibold">Problem:</span> {p.problem}</p>
+                  <p><span className="text-white font-semibold">Solution:</span> {p.solution}</p>
+                  <p><span className="text-white font-semibold">Tech:</span> {p.tech}</p>
+                  <p><span className="text-white font-semibold">Impact:</span> {p.impact}</p>
+                </div>
+
+                {/* LINKS */}
+                <div className="flex gap-6">
+                  <a
+                    href={p.link}
+                    target="_blank"
+                    onClick={(e) => e.stopPropagation()}
+                    className="text-sm font-bold tracking-widest text-accent-purple hover:gap-4 transition-all"
+                  >
+                    VIEW PROJECT →
+                  </a>
+
+                  {p.live && (
+                    <a
+                      href={p.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="text-sm font-bold tracking-widest text-green-400"
+                    >
+                      LIVE DEMO ↗
+                    </a>
+                  )}
+                </div>
+              </motion.div>
+
+              {/* RIGHT IMAGE */}
+              <motion.div
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                transition={{ duration: 1 }}
+                className="relative"
+              >
+                <div className="overflow-hidden rounded-3xl border border-white/10">
+                  <img
+                    src={p.img}
+                    alt={p.title}
+                    loading="lazy"
+                    className="w-full h-full object-cover transition duration-700"
+                  />
+                </div>
+              </motion.div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
       </div>
 
-      {/* FINAL CTA */}
+      {/* CTA */}
       <div className="w-full flex items-center justify-center text-center py-24 z-10">
         <motion.h2
           initial={{ opacity: 0 }}
@@ -941,37 +992,40 @@ const Projects = () => {
   );
 };
 
+
+
+
 const Skills = () => {
   const [ref, inView] = useInView({ threshold: 0.1, triggerOnce: true });
 
   const skillGroups = [
-    {
+   {
       title: 'LANGUAGES',
       skills: [
         { name: 'Python', icon: SiCplusplus, color: '#3776AB' },
         { name: 'SQL', icon: SiNodedotjs, color: '#CC2927' },
-        { name: 'C', icon: SiCplusplus, color: '#A8B9CC' },
-        { name: 'C++', icon: SiCplusplus, color: '#00599C' }
+        { name: 'C++', icon: SiCplusplus, color: '#00599C' },
+        { name: 'JavaScript', icon: SiJavascript, color: '#F7DF1E' }
       ]
     },
-    {
+   {
+      title: 'FRAMEWORKS',
+      skills: [
+        { name: 'React', icon: SiReact, color: '#61DAFB' },
+        { name: 'Node.js', icon: SiNodedotjs, color: '#339933' },
+        { name: 'MongoDB', icon: SiMongodb, color: '#47A248' },
+        { name: 'Express.js', icon: SiExpress, color: '#000000' }
+      ]
+    },
+   {
       title: 'TOOLS & PLATFORMS',
       skills: [
         { name: 'Power BI', icon: SiOpenai, color: '#F2A900' },
-        { name: 'Tableau', icon: SiOpenai, color: '#E97627' },
         { name: 'Excel', icon: SiNodedotjs, color: '#217346' },
-        { name: 'Git & GitHub', icon: SiGithub, color: '#ffffff' }
+        { name: 'Git & GitHub', icon: SiGithub, color: '#ffffff' },
+        { name: 'Generative AI', icon: SiOpenai, color: '#10A37F' }
       ]
     },
-    {
-      title: 'SOFT SKILLS',
-      skills: [
-        { name: 'Problem Solving', icon: Code2, color: '#7C3AED' },
-        { name: 'Team Player', icon: SiOpenai, color: '#07A0C3' },
-        { name: 'Adaptability', icon: Zap, color: '#FFB71C' },
-        { name: 'Data Analysis', icon: Globe, color: '#4285F4' }
-      ]
-    }
   ];
 
   return (
@@ -1064,7 +1118,7 @@ const Achievements = () => {
 
       // ✅ Try YOUR backend first
       try {
-        const res = await fetch("https://leetcode.com/u/AmitSingh9693/");
+        const res = await fetch("http://localhost:5000/leetcode/AmitSingh9693");
         if (res.ok) {
           data = await res.json();
         }
@@ -1087,7 +1141,7 @@ const Achievements = () => {
 
       // 🔥 Add custom boost to streak
       if (data && data.streak !== "N/A") {
-        data.streak = parseInt(data.streak as any) +70;
+        data.streak = parseInt(data.streak as any);
       }
       setStats(data);
     } catch (err) {
@@ -1765,6 +1819,16 @@ const Contact = () => {
       
       <div className="container mx-auto px-6 md:px-12 relative z-10">
         <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-center mb-16"
+        >
+          <div className="text-[10px] font-black tracking-[0.3em] text-accent-purple mb-4 uppercase">Get In Touch</div>
+          <TextReveal text="CONTACT." className="text-3xl md:text-5xl font-display font-black" />
+        </motion.div>
+        
+        <motion.div 
           initial={{ opacity: 0, scale: 0.95 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
@@ -1777,7 +1841,7 @@ const Contact = () => {
               viewport={{ once: true }}
               transition={{ delay: 0.2, duration: 0.8 }}
             >
-              <h2 className="text-4xl md:text-7xl font-display font-black mb-8 leading-[0.9] tracking-tighter">
+              <h2 className="text-3xl md:text-5xl font-display font-black mb-8 leading-[0.9] tracking-tighter">
                 LET'S <span className="text-accent-purple italic">COLLABORATE</span><br/>
                 ON DATA <span className="text-accent-purple">INSIGHTS.</span>
               </h2>
@@ -1819,7 +1883,7 @@ const Contact = () => {
               transition={{ delay: 0.4, duration: 0.8 }}
               className="space-y-6"
             >
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 gap-6">
                 <motion.div 
                   initial={{ opacity: 0, y: 10 }}
                   whileInView={{ opacity: 1, y: 0 }}
